@@ -1,0 +1,75 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #050810;
+  --bg2:        #080c18;
+  --surface:    #0d1120;
+  --surface2:   #131826;
+  --surface3:   #1a2030;
+  --border:     #1e2840;
+  --border2:    #2a3860;
+  --accent:     #38bdf8;
+  --accent-dim: rgba(56,189,248,0.1);
+  --green:      #34d399;
+  --green-dim:  rgba(52,211,153,0.1);
+  --amber:      #fbbf24;
+  --amber-dim:  rgba(251,191,36,0.1);
+  --pink:       #f472b6;
+  --pink-dim:   rgba(244,114,182,0.1);
+  --red:        #f87171;
+  --text:       #e2e8f4;
+  --text-soft:  #7b8db0;
+  --text-muted: #3d4e6a;
+  --text-dim:   #1e2840;
+  --mono:       'Fira Code', monospace;
+  --sans:       'Outfit', sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button { font-family: inherit; cursor: pointer; }
+select { font-family: inherit; }
+textarea { font-family: inherit; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+::selection { background: rgba(56,189,248,0.2); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes pulseGlow {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.35; }
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0; }
+}
+@keyframes wave {
+  0%,100% { transform: scaleY(0.25); }
+  50%     { transform: scaleY(1); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes rippleOut {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@media (max-width: 700px) {
+  html, body { overflow: auto; }
+}

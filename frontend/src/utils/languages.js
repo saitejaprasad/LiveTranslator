@@ -1,0 +1,35 @@
+export const LANGUAGES = [
+  { code: 'English',               label: '🇺🇸 English',              bcp47: 'en-US' },
+  { code: 'Spanish',               label: '🇪🇸 Spanish',              bcp47: 'es-ES' },
+  { code: 'French',                label: '🇫🇷 French',               bcp47: 'fr-FR' },
+  { code: 'German',                label: '🇩🇪 German',               bcp47: 'de-DE' },
+  { code: 'Italian',               label: '🇮🇹 Italian',              bcp47: 'it-IT' },
+  { code: 'Portuguese',            label: '🇧🇷 Portuguese',           bcp47: 'pt-BR' },
+  { code: 'Russian',               label: '🇷🇺 Russian',              bcp47: 'ru-RU' },
+  { code: 'Japanese',              label: '🇯🇵 Japanese',             bcp47: 'ja-JP' },
+  { code: 'Chinese (Simplified)',  label: '🇨🇳 Chinese (Simplified)', bcp47: 'zh-CN' },
+  { code: 'Korean',                label: '🇰🇷 Korean',               bcp47: 'ko-KR' },
+  { code: 'Arabic',                label: '🇸🇦 Arabic',               bcp47: 'ar-SA' },
+  { code: 'Hindi',                 label: '🇮🇳 Hindi',                bcp47: 'hi-IN' },
+  { code: 'Telugu',                label: '🇮🇳 Telugu',               bcp47: 'te-IN' },
+  { code: 'Tamil',                 label: '🇮🇳 Tamil',                bcp47: 'ta-IN' },
+  { code: 'Bengali',               label: '🇮🇳 Bengali',              bcp47: 'bn-IN' },
+  { code: 'Dutch',                 label: '🇳🇱 Dutch',                bcp47: 'nl-NL' },
+  { code: 'Polish',                label: '🇵🇱 Polish',               bcp47: 'pl-PL' },
+  { code: 'Turkish',               label: '🇹🇷 Turkish',              bcp47: 'tr-TR' },
+  { code: 'Swedish',               label: '🇸🇪 Swedish',              bcp47: 'sv-SE' },
+  { code: 'Greek',                 label: '🇬🇷 Greek',                bcp47: 'el-GR' },
+  { code: 'Hebrew',                label: '🇮🇱 Hebrew',               bcp47: 'he-IL' },
+  { code: 'Ukrainian',             label: '🇺🇦 Ukrainian',            bcp47: 'uk-UA' },
+  { code: 'Vietnamese',            label: '🇻🇳 Vietnamese',           bcp47: 'vi-VN' },
+  { code: 'Indonesian',            label: '🇮🇩 Indonesian',           bcp47: 'id-ID' },
+  { code: 'Finnish',               label: '🇫🇮 Finnish',              bcp47: 'fi-FI' },
+  { code: 'Czech',                 label: '🇨🇿 Czech',                bcp47: 'cs-CZ' },
+  { code: 'Romanian',              label: '🇷🇴 Romanian',             bcp47: 'ro-RO' },
+  { code: 'Danish',                label: '🇩🇰 Danish',               bcp47: 'da-DK' },
+  { code: 'Norwegian',             label: '🇳🇴 Norwegian',            bcp47: 'no-NO' },
+];
+
+export function getBcp47(code) {
+  return LANGUAGES.find(l => l.code === code)?.bcp47 || 'en-US';
+}

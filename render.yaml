@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: linguaflow-ml
+    env: docker
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: https://linguaflow-ml.onrender.com
+    disk:
+      name: hf-model-cache
+      mountPath: /root/.cache/huggingface
+      sizeGB: 5           # models are ~300MB each

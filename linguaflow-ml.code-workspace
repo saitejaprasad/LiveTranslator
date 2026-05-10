@@ -1,0 +1,71 @@
+{
+  "folders": [
+    { "name": "🌐 LinguaFlow ML", "path": "." },
+    { "name": "🐍 Backend (FastAPI + PyTorch)", "path": "./backend" },
+    { "name": "⚛️  Frontend (React + Vite)", "path": "./frontend" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "[python]": { "editor.tabSize": 4 },
+    "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python",
+    "files.exclude": { "**/node_modules": true, "**/dist": true, "**/__pycache__": true, "**/.venv": true }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.pylance",
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "formulahendry.auto-rename-tag",
+      "ms-azuretools.vscode-docker"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "🐍 Debug FastAPI",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": ["main:app", "--reload", "--port", "8000"],
+        "cwd": "${workspaceFolder}/backend",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "🧠 Run ML Demo (seq2seq scratch)",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder}/backend/models/ml_scratch.py",
+        "args": ["--demo"],
+        "cwd": "${workspaceFolder}/backend",
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "🚀 Dev: Full Stack",
+        "type": "shell",
+        "command": "npm run dev",
+        "group": { "kind": "build", "isDefault": true },
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "🐍 Install Python deps",
+        "type": "shell",
+        "command": "pip install -r requirements.txt",
+        "options": { "cwd": "${workspaceFolder}/backend" }
+      },
+      {
+        "label": "⚛️  Install JS deps",
+        "type": "shell",
+        "command": "npm install",
+        "options": { "cwd": "${workspaceFolder}/frontend" }
+      }
+    ]
+  }
+}
